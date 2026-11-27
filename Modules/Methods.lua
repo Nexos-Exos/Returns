@@ -1,16 +1,29 @@
 local Module = {
-    ["genv"]                          = getgenv(),
-    ["G"]                             = _G,
+    ["genv"]                          = getgenv() or {},
+    ["G"]                             = _G or {},
 
     ["game"]                          = game,
     ["gameId"]                        = game.gameId,
-    ["place"]                         = game.PlaceId,
+    ["placeId"]                       = game.PlaceId,
+
+    ["Shutdown"]                      = function()
+      return game:Shutdown()
+    end,
 
     ["IsLoaded"]                      = function()
       return game:IsLoaded()
     end,
+
     ["HttpGet"]                       = function(Url)
       return game:HttpGet(Url)
+    end,      
+
+    ["JSONEncode"]                    = function(Something)
+      return game:GetService("HttpService"):JSONEncode(Something)
+    end,
+
+    ["JSONDecode"]                    = function(Something)
+      return game:GetService("HttpService"):JSONDecode(Something)
     end,
 
     ["next"]                          = next,
@@ -43,6 +56,15 @@ local Module = {
     ["Instance"]                      = Instance,
     ["NewInstance"]                   = Instance.new,
 
+    ["Clone"]                         = function(Instance)
+      return Instance:Clone()
+    end,
+
+    ["GetService"]                    = function(Service)
+      return game:GetService(Service)
+    end,
+    
+
     ["GetChildren"]                   = game.GetChildren,
     ["GetDescendants"]                = game.GetDescendants,
     ["QueryDescendants"]              = game.QueryDescendants,
@@ -50,6 +72,9 @@ local Module = {
     ["FindFirstChild"]                = game.FindFirstChild,
     ["FindFirstChildWhichIsA"]        = game.FindFirstChildWhichIsA,
     ["FindFirstChildOfClass"]         = game.FindFirstChildOfClass,
+
+    ["GuiService"]                    = game:GetService("GuiService"),
+    ["VirtualInput"]                  = game:GetService("VirtualInputManager"),
 
     ["workspace"]                     = game:FindFirstChildOfClass("Workspace"),
     ["ReplicatedStorage"]             = game:FindFirstChildOfClass("ReplicatedStorage"),
