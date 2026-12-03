@@ -5,8 +5,6 @@ if not isfile("Motify Frame.jpg") then
   writefile("Motify Frame.jpg", base64decode(Encoded_Image))
 end
 
-local OutputMessage = loadstring(game:HttpGet("https://raw.githubusercontent.com/Nexos-Exos/Returns/refs/heads/main/Fancy%20Print.lua"))()
-
 local getcustomasset=getcustomasset
 local tspawn=task.spawn
 local twait=task.wait
@@ -131,7 +129,7 @@ end
 function UI:Init()
   if not Handler then
     UI:Create()
-    OutputMessage:Info("UI Created!")
+    warn("UI Created!")
   end
 end
 
@@ -147,8 +145,6 @@ function UI:Typewrite(String: string, Label: Instance)
       Substring += 1
       twait(0.1)
     end
-    
-    OutputMessage:Info("Typewrite Ended!")
   end)
 end
 
@@ -171,7 +167,7 @@ function UI:Notify(Info: table)
     UI:Typewrite(Info.Title, New_Title)
     UI:Typewrite(Info.Description, New_Desc)
     
-    OutputMessage:Info("Sent Notification!")
+    warn("Sent Notification!")
     
     while New_Title.Text ~= Info.Title do twait() end
     
