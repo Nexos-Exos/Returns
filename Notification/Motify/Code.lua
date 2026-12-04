@@ -1,8 +1,8 @@
 -- [[ VARIABLES ]]
 
 if not isfile("Motify Frame.jpg") then
-  local Encoded_Image = game:HttpGet("https://raw.githubusercontent.com/Nexos-Exos/Returns/refs/heads/main/Notification/Motify/Image")
-  writefile("Motify Frame.jpg", base64decode(Encoded_Image))
+  local MotifyImage = game:HttpGet("https://raw.githubusercontent.com/Nexos-Exos/Returns/main/Notification/Motify/Image.png")
+  writefile("Motify Frame.jpg", MotifyImage)
 end
 
 local getcustomasset=getcustomasset
