@@ -63,6 +63,8 @@ local Module = {
     ["GetService"]                    = function(Service)
       return game:GetService(Service)
     end,
+
+    ["RunService"]                    = game.RunService,
     
 
     ["GetChildren"]                   = game.GetChildren,
