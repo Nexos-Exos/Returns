@@ -62,10 +62,7 @@ local Module = {
 
     ["GetService"]                    = function(Service)
       return game:GetService(Service)
-    end,
-
-    ["RunService"]                    = game.RunService,
-    
+    end,    
 
     ["GetChildren"]                   = game.GetChildren,
     ["GetDescendants"]                = game.GetDescendants,
@@ -75,6 +72,8 @@ local Module = {
     ["FindFirstChildWhichIsA"]        = game.FindFirstChildWhichIsA,
     ["FindFirstChildOfClass"]         = game.FindFirstChildOfClass,
 
+    ["TpService"]                     = game:GetService("TeleportService"),
+    ["RunService"]                    = game:GetService("RunService"),
     ["GuiService"]                    = game:GetService("GuiService"),
     ["VirtualInput"]                  = game:GetService("VirtualInputManager"),
 
